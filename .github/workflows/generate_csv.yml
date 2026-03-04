@@ -1,0 +1,24 @@
+name: Generate Hotspots CSV
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Runs at 09:00 UTC every Monday
+  workflow_dispatch: # Allows you to run it manually
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install Dependencies
+        run: pip install requests
+      - name: Run Script
+        run: python generate_hotspots_csv.py
+      - name: Upload CSV Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Replicated_Hotspots_Report
+          path: Replicated_Hotspots_Report.csv
